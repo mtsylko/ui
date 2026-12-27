@@ -135,7 +135,8 @@ Reach for Tailwind's built-in scale first — `text-sm`, `p-4`, `gap-2`, `rounde
 The library has a page in Claude Design, the design system "UI library": its
 tokens, components, layouts and rules. `yarn design` builds that page from the
 code into `design/dist/project`. The page is read-only (`"editing": "code"` in
-its index), so a change to it is a change here.
+its index), so a change to it is a change here. Its banner names
+`/design-sync`: do not run that, it would replace these files with its own.
 
 - `design/components/<Name>.md` says when to use a component and
   `design/components/<Name>.tsx` is its example. `design/cards.mjs` lists them
