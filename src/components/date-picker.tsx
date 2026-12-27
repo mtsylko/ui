@@ -175,7 +175,7 @@ function DatePicker({
         disabled={disabled}
         className={cn(
           buttonVariants({ variant: 'outline' }),
-          'h-8 w-full justify-between bg-background px-2 text-left font-normal hover:bg-background',
+          'h-8 w-full justify-between bg-background px-2 text-left font-normal hover:bg-background dark:bg-background',
           buttonClassName
         )}
       >
