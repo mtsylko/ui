@@ -126,9 +126,28 @@ Reach for Tailwind's built-in scale first — `text-sm`, `p-4`, `gap-2`, `rounde
 - `yarn lint`
 - `yarn compile`
 - `yarn test`: packs the library, installs it into a copy of `test/consumer`,
-  type-checks and builds that app.
+  type-checks and builds that app. It also builds the design page and draws
+  each of its examples.
 - `yarn dev`: look at the change on http://localhost:5190, light and dark, at
   1440px and 390px. A new component gets a place in `test/consumer`.
+
+## Design page
+The library has a page in Claude Design, the design system "UI library": its
+tokens, components, layouts and rules. `yarn design` builds that page from the
+code into `design/dist/project`. The page is never edited by hand.
+
+- `design/components/<Name>.md` says when to use a component and
+  `design/components/<Name>.tsx` is its example. `design/cards.mjs` lists them
+  with the frame of each; a list that opens has to fit in the frame.
+- An example is written as an app would write it: imports from `@mtsylko/ui/...`,
+  invented data about house plants. `yarn compile` checks it, so a changed prop
+  changes its example in the same pull request.
+- A new component gets a card. The build stops at a new colour with no line in
+  `design/tokens.mjs`, and at an icon of an example that is not in
+  `design/bundle/icons.js`.
+- `design/README.md` holds the rules for the whole page.
+- The page runs React 18, so `design/bundle/jsx-runtime.js` adapts the
+  components. Look at the page in both themes after you change it.
 
 ## Comments and tests
 - A code comment is one line that states a fact the code does not show. Lint
@@ -142,6 +161,12 @@ Reach for Tailwind's built-in scale first — `text-sm`, `p-4`, `gap-2`, `rounde
 2. After the merge, tag that commit `v<version>` and push the tag. The `Release`
    workflow checks it, packs it and attaches the archive to a GitHub release.
 3. Raise the version in the address each app installs from.
+4. On the tagged commit run `yarn design` and publish the files of
+   `design/dist/project` that changed to the design page, each under
+   `project/`. First compare the live files with the last release's build: a
+   difference is a hand edit, so bring it into the code or ask. The page's
+   index, `project/design-system.json`, is not built: keep it and write the
+   version in its `lastChange`.
 
 An archive that is out is never replaced: apps keep its checksum in their
 lockfile. A mistake gets the next version.

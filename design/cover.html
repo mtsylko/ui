@@ -1,0 +1,42 @@
+<!-- @dsCard height=288 -->
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Cover</title>
+<style>
+  body { margin: 0; background: var(--warm-bg); overflow: hidden; }
+  .cover { position: relative; width: 100%; height: 288px; }
+  .cover svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+  .side { fill: var(--warm-surface-2); } .main { fill: var(--clay); } .deep { fill: var(--ink); }
+  .list { fill: var(--warm-surface); } .soft { fill: var(--clay-soft); }
+  .line { stroke: var(--warm-line-2); stroke-width: 1; } .box { fill: var(--warm-bg); stroke: var(--warm-line-2); stroke-width: 1.5; }
+  .tick { fill: none; stroke: var(--primary-foreground); stroke-width: 2.5; stroke-linecap: round; stroke-linejoin: round; }
+  .name { position: absolute; left: 32px; bottom: 60px; margin: 0; color: var(--ink); font: 500 80px/1 var(--font-sans); letter-spacing: -0.02em; white-space: nowrap; }
+  .line-below { position: absolute; left: 36px; bottom: 30px; margin: 0; color: var(--ink-3); font: 400 14px/1.4 var(--font-sans); }
+</style>
+</head>
+<body>
+<div class="cover">
+  <!-- Source: the list page, seen close up.
+       Blocks: sidebar warm-surface-2, page head clay, picked row clay-soft, list warm-surface, one ink block for the text.
+       Pattern: list rows of equal height, a hairline and a tick box in each.
+       Every edge sits on a 48px row, as the rows of a list do. -->
+  <svg viewBox="0 0 960 288" preserveAspectRatio="xMaxYMid slice" aria-hidden="true">
+    <rect class="side" x="504" y="0" width="120" height="288" />
+    <rect class="deep" x="504" y="0" width="120" height="96" />
+    <rect class="main" x="624" y="0" width="336" height="96" />
+    <rect class="list" x="624" y="96" width="336" height="192" />
+    <rect class="soft" x="624" y="144" width="336" height="48" />
+    <path class="line" d="M624 144.5H960M624 192.5H960M624 240.5H960" />
+    <rect class="box" x="648" y="110" width="20" height="20" rx="5" />
+    <rect class="main" x="647" y="157" width="22" height="22" rx="5" />
+    <path class="tick" d="M652.5 168.5l4 4 7.5-8.5" />
+    <rect class="box" x="648" y="206" width="20" height="20" rx="5" />
+    <rect class="box" x="648" y="254" width="20" height="20" rx="5" />
+  </svg>
+  <p class="name">UI library</p>
+  <p class="line-below">Calm work screens: lists, forms and short dialogs</p>
+</div>
+</body>
+</html>

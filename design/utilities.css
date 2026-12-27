@@ -1,0 +1,21 @@
+/* Utilities a mockup may use on top of those in the library: its page has no Tailwind of its own. */
+@source inline("{,-}{m,mt,mb,ml,mr,mx,my}-{0,0.5,1,1.5,2,2.5,3,3.5,4,5,6,7,7.5,8,10,12,16}");
+@source inline("{p,px,py,pt,pb,pl,pr,gap,gap-x,gap-y}-{0,0.5,1,1.5,2,2.5,3,3.5,4,5,6,7,7.5,8,10,12,16}");
+@source inline("{size,w,h,min-h,min-w}-{0,0.5,1,1.5,2,2.5,3,3.5,4,5,6,7,7.5,8,10,12,16}");
+@source inline("{,sm:,md:,lg:}{flex,grid,block,hidden,flex-row,flex-col}");
+@source inline("{,sm:,md:,lg:}grid-cols-{1,2,3,4,5,6}");
+@source inline("col-span-{1,2,3,4}");
+@source inline("{inline-flex,relative,absolute,sticky,fixed,inset-0,flex-wrap,flex-1,shrink-0,grow}");
+@source inline("{items-center,items-start,items-end,items-baseline,self-start}");
+@source inline("{justify-between,justify-center,justify-end,justify-start}");
+@source inline("{w-full,h-full,h-svh,h-dvh,min-w-0,min-h-0,max-w-sm,max-w-md,max-w-lg,max-w-xl}");
+@source inline("{mx-auto,ml-auto,mt-auto,px-(--page-gutter)}");
+@source inline("{overflow-hidden,overflow-auto,overflow-y-auto,truncate,sr-only}");
+@source inline("{border,border-t,border-b,border-l,border-r}");
+@source inline("rounded-{sm,md,lg,xl,2xl,full}");
+@source inline("{shadow-md,shadow-popover}");
+@source inline("text-{2xs,xs,sm,base,lg,xl,2xl,center,right,left}");
+@source inline("{num,font-mono,font-medium,font-normal,tracking-display}");
+@source inline("leading-{display,tight,normal}");
+@source inline("{text,bg,border}-{background,foreground,card,popover,primary,primary-foreground,secondary,muted,muted-foreground,accent,accent-foreground,border,sidebar}");
+@source inline("{text,bg,border}-{ink,ink-2,ink-3,clay,clay-hover,clay-soft,clay-ink,warm-bg,warm-surface,warm-surface-2,warm-line,warm-line-2,ok,warn,danger,danger-ink,row-hover}");

@@ -101,9 +101,10 @@ yarn dev
 | --- | --- |
 | `yarn dev` | Serves the test app on the sources, on port 5190 |
 | `yarn lint` | ESLint and Prettier |
-| `yarn compile` | Type-checks the library |
-| `yarn test` | Packs the library, then type-checks and builds an app on it |
+| `yarn compile` | Type-checks the library and the examples of its design page |
+| `yarn test` | Packs the library, then type-checks and builds an app on it; draws every example of the design page |
 | `yarn build` | Writes the package to `dist` |
+| `yarn design` | Writes the design page to `design/dist/project` |
 
 To try a change in an app before its release, pack it under a new name each time,
 because Yarn caches an archive by its path:
