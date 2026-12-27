@@ -134,7 +134,8 @@ Reach for Tailwind's built-in scale first — `text-sm`, `p-4`, `gap-2`, `rounde
 ## Design page
 The library has a page in Claude Design, the design system "UI library": its
 tokens, components, layouts and rules. `yarn design` builds that page from the
-code into `design/dist/project`. The page is never edited by hand.
+code into `design/dist/project`. The page is read-only (`"editing": "code"` in
+its index), so a change to it is a change here.
 
 - `design/components/<Name>.md` says when to use a component and
   `design/components/<Name>.tsx` is its example. `design/cards.mjs` lists them
@@ -163,10 +164,9 @@ code into `design/dist/project`. The page is never edited by hand.
 3. Raise the version in the address each app installs from.
 4. On the tagged commit run `yarn design` and publish the files of
    `design/dist/project` that changed to the design page, each under
-   `project/`. First compare the live files with the last release's build: a
-   difference is a hand edit, so bring it into the code or ask. The page's
-   index, `project/design-system.json`, is not built: keep it and write the
-   version in its `lastChange`.
+   `project/`. The page's index, `project/design-system.json`, is not built:
+   keep it, `"editing": "code"` included, and write the version in its
+   `lastChange`.
 
 An archive that is out is never replaced: apps keep its checksum in their
 lockfile. A mistake gets the next version.

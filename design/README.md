@@ -81,7 +81,7 @@ import { Modal } from '@mtsylko/ui/modal';
 import { DataTable, useDataTable } from '@mtsylko/ui/data-table';
 ```
 
-In a mockup, load `components/bundle.css` and `components/bundle.js` after React 18. Every part an example imports from `@mtsylko/ui` is then on `window.UI` under the same name, and `toast` is there too. `data-theme="dark"` on the root element switches the theme.
+In a mockup, load `tokens.css`, `components/bundle.css` and, after React 18, `components/bundle.js`. Every part an example imports from `@mtsylko/ui` is then on `window.UI` under the same name, and `toast` is there too. `data-theme="dark"` on the root element switches the theme.
 
 These parts are in the bundle without a page of their own. Use the ready one where there is one:
 

@@ -118,6 +118,36 @@ ${own}
 ${readFileSync(join(root, 'design/utilities.css'), 'utf8')}`;
 }
 
+/** The tokens as CSS, laid out as the page writes them; a read-only page never writes the file itself. */
+export function tokensCss({ name, color, type, spacing, radius, shadow }) {
+  const isAlias = (value) => value.startsWith('{');
+  const declare = ({ name, value }) => `  --${name.replace('.', '\\.')}: ${value.replace(/^\{(.+)\}$/, 'var(--$1)')};`;
+  const block = (selector, tokens) => `${selector} {\n${tokens.map(declare).join('\n')}\n}`;
+  const [first, ...others] = color.themes.map((theme) => theme.id);
+  const inTheme = (theme) =>
+    color.tokens
+      .filter(({ value }) => value[theme] ?? isAlias(value[first]))
+      .map(({ name, value }) => ({ name, value: value[theme] ?? value[first] }));
+  const families = Object.entries(type.families).map(([key, value]) => ({ name: `font-${key}`, value }));
+
+  return `${[
+    `/* ${name} \u2014 generated from tokens.json */`,
+    block(`:root, [data-theme="${first}"]`, [...inTheme(first), ...shadow.tokens]),
+    ...others.map((theme) => block(`[data-theme="${theme}"]`, inTheme(theme))),
+    block(':root', [...spacing.tokens, ...radius.tokens, ...families]),
+    ...type.fonts.map(
+      (font) => `@font-face {
+  font-family: "${font.family}";
+  src: url("${font.file}") format("woff2");
+  font-weight: ${font.weight};
+  font-style: ${font.style};
+  font-display: swap;
+  unicode-range: ${font.unicodeRange};
+}`
+    )
+  ].join('\n')}\n`;
+}
+
 /** Copies the font files the page serves and describes each one. */
 export function copyFonts(target) {
   mkdirSync(target, { recursive: true });

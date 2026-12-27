@@ -74,6 +74,15 @@ test('the design page names no value it cannot read', () => {
   for (const { file } of type.fonts) assert.ok(existsSync(join(root, 'design/dist/project', file)), file);
 });
 
+test('the design page has every token in its CSS', () => {
+  const { color, spacing, radius, shadow, type } = JSON.parse(page('tokens.json'));
+  const css = page('tokens.css');
+  for (const { name } of [color, spacing, radius, shadow].flatMap((family) => family.tokens)) {
+    assert.ok(css.includes(`--${name.replace('.', '\\.')}: `), name);
+  }
+  for (const { file } of type.fonts) assert.ok(css.includes(`url("${file}")`), file);
+});
+
 test('the design page says which version it shows', () => {
   const { version } = JSON.parse(readFileSync(join(root, 'package.json'), 'utf8'));
   assert.ok(page('README.md').includes(`version ${version}`));

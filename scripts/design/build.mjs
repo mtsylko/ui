@@ -7,7 +7,7 @@ import tailwindcss from '@tailwindcss/vite';
 import * as icons from '../../design/bundle/icons.js';
 import { GROUPS } from '../../design/cards.mjs';
 import { SOURCE_ALIAS } from '../source-alias.mjs';
-import { copyFonts, readTheme } from './theme.mjs';
+import { copyFonts, readTheme, tokensCss } from './theme.mjs';
 import { componentTypes } from './types.mjs';
 
 const root = fileURLToPath(new URL('../..', import.meta.url)).replace(/\/$/, '');
@@ -135,7 +135,9 @@ mkdirSync(out, { recursive: true });
 
 const theme = readTheme(root, version);
 writeFileSync(join(design, 'dist/theme.css'), theme.css);
-write('tokens.json', `${JSON.stringify(theme.tokens(copyFonts(join(out, 'fonts'))), null, 1)}\n`);
+const tokens = theme.tokens(copyFonts(join(out, 'fonts')));
+write('tokens.json', `${JSON.stringify(tokens, null, 1)}\n`);
+write('tokens.css', tokensCss(tokens));
 write('README.md', readFileSync(join(design, 'README.md'), 'utf8').replaceAll('{{version}}', version));
 write('components/index.d.ts', componentTypes(root, [...new Set([...components, ...usedInExamples()])]));
 mkdirSync(join(out, 'components/Cover'), { recursive: true });
