@@ -7,6 +7,13 @@ and page frames. They are made with [shadcn/ui](https://ui.shadcn.com),
 An app brings its own words, colours and data. The library brings the layout,
 keyboard behavior, and light and dark themes.
 
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset=".github/images/components-dark.png">
+  <img alt="A list page with a menu, tabs, a table and a bar for the selected rows; a form; a dialog; the menu that picks columns" src=".github/images/components-light.png">
+</picture>
+
+The code of these examples is in [`design/components`](design/components).
+
 ## Install
 
 The package is not on npm. Install the archive of a
