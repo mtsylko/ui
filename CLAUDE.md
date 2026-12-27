@@ -27,7 +27,8 @@ in code, comments, class names or this guide.
 - `src/labels`: `UiLabelsProvider`, `useUiLabels` and the English copy of the
   library's own components, imported from `@mtsylko/ui/labels`.
 - `src/lib/utils.ts`: `cn`. `src/hooks`: `useIsMobile`, `useRootFontSize`,
-  `useSidebar`.
+  `useSidebar`, and `useSending` for a form that can close before the answer to
+  its request comes.
 - `src/styles/globals.css`: Tailwind, the fonts, the palette, the shadcn tokens,
   base typography and `@theme inline`. An app imports it as
   `@mtsylko/ui/globals.css` at the top of its own stylesheet, and keeps its

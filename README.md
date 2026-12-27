@@ -60,6 +60,7 @@ export function Plants() {
 | `@mtsylko/ui/modal` | The dialog, and the one for unsaved changes |
 | `@mtsylko/ui/page` | Page frame, tabs, and the empty, loading and error states |
 | `@mtsylko/ui/labels` | `UiLabelsProvider`, for an app in another language |
+| `@mtsylko/ui/hooks/use-sending` | Sends a form that can close before the answer comes: a toast then says how it ended |
 | `@mtsylko/ui/lib/utils` | `cn` |
 | `@mtsylko/ui/eslint/type-scale` | ESLint entries that keep text on the type scale |
 

@@ -1,6 +1,6 @@
 {
   "name": "@mtsylko/ui",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "React components for list-heavy work apps: a data table, forms, dialogs and page frames on shadcn, Base UI and Tailwind CSS 4",
   "license": "MIT",
   "author": "Maxim Tsylko",
@@ -97,6 +97,7 @@
     "eslint-plugin-react-hooks": "^7.0.1",
     "eslint-plugin-react-refresh": "^0.5.2",
     "globals": "^17.4.0",
+    "jsdom": "^31.3.0",
     "prettier": "^3.8.1",
     "react": "^19.2.4",
     "react-dom": "^19.2.4",

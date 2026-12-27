@@ -27,3 +27,16 @@ export const PLANTS: Plant[] = Array.from({ length: 60 }, (_, index) => ({
   light: LIGHT[index % LIGHT.length],
   waterEveryDays: 2 + (index % 9)
 }));
+
+/** Stands in for a server that is slow and knows one name already. */
+export async function addPlant(name: string): Promise<Plant> {
+  await new Promise((resolve) => setTimeout(resolve, 3000));
+  if (name === 'Fern') throw new Error('This name is taken');
+  return {
+    id: crypto.randomUUID(),
+    name,
+    room: 'Hall',
+    light: 'Shade',
+    waterEveryDays: 7
+  };
+}
