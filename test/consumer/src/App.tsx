@@ -7,25 +7,29 @@ import { SelectField } from '@mtsylko/ui/form';
 import { Modal } from '@mtsylko/ui/modal';
 import { Page, PageError, PageHead, PageTabs } from '@mtsylko/ui/page';
 
+import { AddPlantDialog } from './AddPlantDialog';
 import { PlantForm } from './PlantForm';
 import { PLANTS, ROOMS } from './plants';
 import { PlantsTable } from './PlantsTable';
 
-const TABS = [
-  { key: 'list', label: 'List', count: PLANTS.length },
-  { key: 'form', label: 'Form' },
-  { key: 'error', label: 'Error' }
-] as const;
+type Tab = 'list' | 'form' | 'error';
 
 const ALL_ROOMS = 'All rooms';
 
 export function App() {
-  const [tab, setTab] = useState<(typeof TABS)[number]['key']>('list');
+  const [tab, setTab] = useState<Tab>('list');
+  const [plants, setPlants] = useState(PLANTS);
+  const [adding, setAdding] = useState(false);
   const [room, setRoom] = useState<string>(ALL_ROOMS);
   const [confirming, setConfirming] = useState(false);
 
-  const plants =
-    room === ALL_ROOMS ? PLANTS : PLANTS.filter((plant) => plant.room === room);
+  const visible =
+    room === ALL_ROOMS ? plants : plants.filter((plant) => plant.room === room);
+  const tabs = [
+    { key: 'list', label: 'List', count: plants.length },
+    { key: 'form', label: 'Form' },
+    { key: 'error', label: 'Error' }
+  ] as const;
 
   return (
     <div className="flex h-svh flex-col overflow-hidden">
@@ -43,19 +47,22 @@ export function App() {
               >
                 Theme
               </Button>
-              <Button onClick={() => setConfirming(true)}>Delete</Button>
+              <Button variant="outline" onClick={() => setConfirming(true)}>
+                Delete
+              </Button>
+              <Button onClick={() => setAdding(true)}>Add</Button>
             </>
           }
         />
         <div className="pb-4">
-          <PageTabs tabs={TABS} value={tab} onChange={setTab} />
+          <PageTabs tabs={tabs} value={tab} onChange={setTab} />
         </div>
 
         {tab === 'list' && (
           <div className="flex min-h-0 flex-1 flex-col px-(--page-gutter) pb-7">
             <PlantsTable
-              plants={plants}
-              totalCount={PLANTS.length}
+              plants={visible}
+              totalCount={plants.length}
               toolbar={
                 <SelectField
                   aria-label="Room"
@@ -78,6 +85,11 @@ export function App() {
         )}
       </Page>
 
+      <AddPlantDialog
+        open={adding}
+        onAdded={(plant) => setPlants((current) => [plant, ...current])}
+        onClose={() => setAdding(false)}
+      />
       <Modal
         open={confirming}
         title="Delete the plant?"
