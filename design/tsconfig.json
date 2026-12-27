@@ -1,0 +1,16 @@
+{
+  "extends": "../tsconfig.json",
+  "compilerOptions": {
+    "module": "ESNext",
+    "moduleResolution": "bundler",
+    "rootDir": "..",
+    "noEmit": true,
+    "paths": {
+      "@mtsylko/ui/components/*": ["../src/components/*"],
+      "@mtsylko/ui/hooks/*": ["../src/hooks/*"],
+      "@mtsylko/ui/lib/*": ["../src/lib/*"],
+      "@mtsylko/ui/*": ["../src/*/index"]
+    }
+  },
+  "include": ["components"]
+}

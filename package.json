@@ -58,11 +58,12 @@
   },
   "scripts": {
     "dev": "vite --config vite.config.ts",
-    "compile": "tsc --noEmit",
+    "compile": "tsc --noEmit && tsc -p design",
     "build": "node scripts/build.mjs",
-    "lint": "eslint . && prettier --check \"{src,test}/**/*.{ts,tsx}\"",
-    "lint:fix": "eslint . --fix && prettier --write \"{src,test}/**/*.{ts,tsx}\"",
-    "test": "node --test test/package.test.mjs",
+    "design": "node scripts/design/build.mjs",
+    "lint": "eslint . && prettier --check \"{src,test,design}/**/*.{ts,tsx}\"",
+    "lint:fix": "eslint . --fix && prettier --write \"{src,test,design}/**/*.{ts,tsx}\"",
+    "test": "node --test test/*.test.mjs",
     "prepack": "node scripts/build.mjs"
   },
   "dependencies": {
